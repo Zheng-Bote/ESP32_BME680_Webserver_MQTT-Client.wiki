@@ -24,7 +24,7 @@ Webserver / website with firmware update message
 
 Webserver / website on smartphone
 
-[[/img/web_03.png|Smartphone]]
+[[/img/web_03.jpg|Smartphone]]
 
 
 Arduino Seriell Monitor
@@ -37,25 +37,25 @@ Arduino Seriell Monitor
 - - -
 
 
-##TITLE: 
+## TITLE: 
 >     credentials.h
 
-###BRIEF:
+### BRIEF:
 >     header only
 
-###DESC:
+### DESC:
 >     header with customizable vars
 
-###SOURCE: 
+### SOURCE: 
 >     https://github.com/Zheng-Bote/esp32_dht_webserver_mqtt-client
 
-###SYNTAX:
+### SYNTAX:
 >     #include "credentials.h"
 
-> RETURNS:
+### RETURNS:
 >     vars
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer  | Comments
 > ------- | ---------- | ---------- | -----------------------------------------------
 > 0.5.0   | 2022-02-26 | RZheng     | created 
@@ -64,19 +64,19 @@ Arduino Seriell Monitor
 
 
 - - -
-##TITLE: 
+## TITLE: 
 >     rz_bme680.h
 
-###BRIEF:
+### BRIEF:
 >     Arduino lib for ESP32 BME680 sensor
 
-###DESC: 
+### DESC: 
 >     Arduino ESP32 library for BME680 sensor (temperature, humidity, pressure, gas)
 
-###SOURCE: 
+### SOURCE: 
 >     https://github.com/Zheng-Bote/ESP32_libs
 
-###SYNTAX:
+### SYNTAX:
 >     #include "rz_bme680.h" | #include "ESP32/rz_bme680.h"
 >     
 >     RZ_BME680 *bme680sensor = new RZ_BME680();
@@ -99,26 +99,26 @@ Arduino Seriell Monitor
 >     String getGas();
 >     bool getSensorStatus();
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer  | Comments
 > ------- | ---------- | ---------- | ---------------------------------------------------------------
 > 1.0.0   | 2022-02-27 | RZheng     | created 
 
 
 - - -
-##TITLE: 
+## TITLE: 
 > 	rz_http.h
 
-###BRIEF:
+### BRIEF:
 > 	library
 
-###DESC: 
+### DESC: 
 >   Arduino lib for ESP32 http client. Gets the current firmware version on Github
 
-###SOURCE: 
+### SOURCE: 
 >   https://github.com/Zheng-Bote/ESP32_libs
 
-###SYNTAX:
+### SYNTAX:
 >   #include "rz_http.h"
 >   #include "rz_version.h"
 >   
@@ -127,24 +127,24 @@ Arduino Seriell Monitor
 >   
 >   checkVersion(versions->checkVersions(appVersion, httpclient->checkFirmware()));  
 
-###RETURN:
+### RETURN:
 >     std::string checkFirmware();
 >     std::string getUpdVersion();
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer  | Comments
 > ------- | ---------- | ---------- | ---------------------------------------------------------------
 > 1.0.0   | 2022-02-26 | RZheng     | created 
 
 
 - - -
-##TITLE: 
+## TITLE: 
 >   rz_mqtt.h
 
-###BRIEF:
+### BRIEF:
 > 	header only library
 
-###DESC: 
+### DESC: 
 > 	Arduino library for ESP32, with some MQTT client functionalities (publish, subscribe)
 > 	DEPENDENCIES:
 > 	- PubSubClient
@@ -160,16 +160,16 @@ Arduino Seriell Monitor
 > 	- ESP32/ESP32-<Chip-ID>/get_temperature
 > 	- ESP32/ESP32-<Chip-ID>/get_humidity
 
-###SOURCE: 
+### SOURCE: 
 >   https://github.com/Zheng-Bote/ESP32_libs
 
-###SYNTAX:
+### SYNTAX:
 > 	#include "rz_mqtt.h"
 > 	
 > 	int rz_mqttclient_start(std::string hostId)
 > 	bool rz_mqtt_sendMsg(std::string mqtt_topic, char mqtt_msg[])
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer  | Comments
 > ------- | ---------- | ---------- | ---------------------------------------------------------------
 > 0.1.0   | 2019-10-27 | RZheng     | created
@@ -178,23 +178,23 @@ Arduino Seriell Monitor
 
 
 - - -
-##TITLE: 
+## TITLE: 
 > 	rz_system.h
 
-###BRIEF:
+### BRIEF:
 > 	library
 
-###DESC: 
+### DESC: 
 >   Arduino library for ESP32 systems
 
-###SOURCE: 
+### SOURCE: 
 >   https://github.com/Zheng-Bote/ESP32_libs
 
-###SYNTAX:
+### SYNTAX:
 > 	#include "ESP32/rz_system.h"
 > 	RZ_System *esp32System = new RZ_System();
 > 	
-###RETURN:
+### RETURN:
 > 	void doRestart();
 >     void doReset();
 >     uint8_t getChipRevision();
@@ -208,7 +208,7 @@ Arduino Seriell Monitor
 >     void ntpLocalTime(char *ntpServer, long gmtOffset_sec, int daylightOffset_sec);
 >     std::string getDateTimeString();
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer  | Comments
 > ------- | ---------- | ---------- | ------------------------------------------------------------------------
 > 1.0.0   | 2022-02-26 | RZheng     | created
@@ -217,31 +217,31 @@ Arduino Seriell Monitor
 
 
 - - -
-##TITLE: 
+## TITLE: 
 > 	rz_version.h
 
-###BRIEF: 
+### BRIEF: 
 >     header only library
 
-###DESC: 
+### DESC: 
 >   Arduino library, compares two semantic version strings
 >   - based on a function developed by Pankaj Choudhary. Unfortunately I've lost the contact and his website. Please contact me 
 
-###SOURCE: 
+### SOURCE: 
 >   https://github.com/Zheng-Bote/ESP32_libs
 
-###SYNTAX:
+### SYNTAX:
 >   #include "rz_version.h"
 >   RZ_Version *versions = new RZ_Version();
 >   int ret = versions->checkVersions("1.0.0", "1.1.0");
 
-###RETURN:
+### RETURN:
 >   int
 >   0: version 1 is equal version 2 (ok)
 >   1: version 1 is greater than version 2 (older version)
 >   2: version 1 is smaller than version 2 (update available)
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer        | Comments
 > ------- | ---------- | ---------------- | ---------------------------------------------------------------
 >         |            | Pankaj Choudhary | main function developed
@@ -249,26 +249,26 @@ Arduino Seriell Monitor
 
 
 - - -
-##TITLE: 
+## TITLE: 
 > 	rz_webserver.h
 
-###BRIEF:
+### BRIEF:
 > 	header only library
 
-###DESC: 
+### DESC: 
 > 	Arduino library for ESP32, just provides the html content
 
-###SOURCE: 
+### SOURCE: 
 > 	https://github.com/Zheng-Bote/esp32_libs
 
-###SYNTAX:
+### SYNTAX:
 > 	#include "ESP32/rz_webserver.h"
 > 	webServer.on("/", handleRoot);
 
-###RETURN:
+### RETURN:
 > 	void
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer        | Comments
 > ------- | ---------- | ---------------- | ---------------------------------------------------------------
 > 0.1.0   | 2022-02-26 | RZheng           | created 
@@ -276,19 +276,19 @@ Arduino Seriell Monitor
 
 
 - - -
-##TITLE: 
+## TITLE: 
 >   rz_wifi.h
 
-###BRIEF:
+### BRIEF:
 > 	library
 
-###DESC: 
+### DESC: 
 >   Arduino library for ESP32 for etablsihing WiFi network
 
-###SOURCE: 
+### SOURCE: 
 >   https://github.com/Zheng-Bote/ESP32_libs
 
-###SYNTAX:
+### SYNTAX:
 > 	#include "ESP32/rz_wifi.h"
 > 	RZ_WiFi *wifi = new RZ_WiFi(char *ssid, char *password);
 > 	
@@ -296,10 +296,10 @@ Arduino Seriell Monitor
 >     IPAddress wifi->getIpAddr();
 >     bool wifi->startMDNS(std::string hostId);
 
-###RETURN:
+### RETURN:
 > 	void
 
-###HISTORY:
+### HISTORY:
 > Version | Date       | Developer        | Comments
 > ------- | ---------- | ---------------- | ---------------------------------------------------------------
 > 0.1.0   | 2019-10-27 | RZheng           | created
